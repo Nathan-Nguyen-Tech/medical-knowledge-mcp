@@ -26,6 +26,9 @@ import { healthScoreSchema, handleHealthScore } from './tools/health-score.js';
 import { smartCardsSchema, handleSmartCards } from './tools/smart-cards.js';
 import { carePlanSchema, handleCarePlan } from './tools/care-plan.js';
 import { refreshKnowledgeSchema, handleRefreshKnowledge } from './tools/refresh-knowledge.js';
+import { checkGitStatusSchema, handleCheckGitStatus } from './tools/check-git-status.js';
+import { pullGitUpdatesSchema, handlePullGitUpdates } from './tools/pull-git-updates.js';
+import { syncRepositoriesSchema, handleSyncRepositories } from './tools/sync-repositories.js';
 
 // Prompts
 import { medicalPrompts, getPromptContent } from './prompts/medical-prompts.js';
@@ -102,6 +105,24 @@ class MedicalKnowledgeServer {
             description:
               'Manually refresh the knowledge base to detect newly added files. Usually not needed as file watching is automatic.',
             inputSchema: zodToJsonSchema(refreshKnowledgeSchema)
+          },
+          {
+            name: 'check_git_status',
+            description:
+              'Check Git status of repositories (knowledge base and/or MCP server). Shows current branch, uncommitted changes, and available updates.',
+            inputSchema: zodToJsonSchema(checkGitStatusSchema)
+          },
+          {
+            name: 'pull_git_updates',
+            description:
+              'Pull latest changes from Git remote for knowledge base and/or MCP server. Automatically refreshes knowledge map after pulling knowledge base.',
+            inputSchema: zodToJsonSchema(pullGitUpdatesSchema)
+          },
+          {
+            name: 'sync_repositories',
+            description:
+              'One-click sync: Check status and pull updates for all repositories. Can be used in check-only mode to see what updates are available.',
+            inputSchema: zodToJsonSchema(syncRepositoriesSchema)
           }
         ]
       };
@@ -144,6 +165,23 @@ class MedicalKnowledgeServer {
           case 'refresh_knowledge_base':
             return await handleRefreshKnowledge(
               refreshKnowledgeSchema.parse(request.params.arguments),
+              this.knowledgeManager
+            );
+
+          case 'check_git_status':
+            return await handleCheckGitStatus(
+              checkGitStatusSchema.parse(request.params.arguments)
+            );
+
+          case 'pull_git_updates':
+            return await handlePullGitUpdates(
+              pullGitUpdatesSchema.parse(request.params.arguments),
+              this.knowledgeManager
+            );
+
+          case 'sync_repositories':
+            return await handleSyncRepositories(
+              syncRepositoriesSchema.parse(request.params.arguments),
               this.knowledgeManager
             );
 

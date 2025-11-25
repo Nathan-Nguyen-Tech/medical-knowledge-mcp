@@ -37,8 +37,29 @@ export const config = {
 
   server: {
     name: 'medical-knowledge-mcp-server',
-    version: '1.0.0',
-    description: 'MCP server for Medical Knowledge Base with real-time file watching'
+    version: '1.1.0',
+    description: 'MCP server for Medical Knowledge Base with real-time file watching and Git integration'
+  },
+
+  // Git configuration
+  git: {
+    // Knowledge base repository
+    knowledgeBaseRepo: {
+      get path() { return config.knowledgeBase.path; },
+      remote: 'origin',
+      branch: 'main'
+    },
+
+    // MCP server repository
+    mcpServerRepo: {
+      path: process.cwd(),
+      remote: 'origin',
+      branch: 'main'
+    },
+
+    // Pull strategy
+    pullStrategy: 'ff-only' as 'ff-only' | 'merge', // Only fast-forward pulls for safety
+    autoRefresh: true // Auto-refresh knowledge map after pulling knowledge base
   },
 
   // Health scoring configuration

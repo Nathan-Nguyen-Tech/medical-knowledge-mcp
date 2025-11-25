@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2025-11-25
+
+### Added
+- **Git Integration**: Full Git operations support for staying up to date
+  - `check_git_status` tool - Check status of both repositories
+  - `pull_git_updates` tool - Pull latest changes from remote
+  - `sync_repositories` tool - One-click sync for all repos
+- Git utility functions in `src/utils/git-operations.ts`
+- Git configuration section in `src/config.ts`
+- Setup scripts for end users:
+  - `setup.sh` (macOS/Linux)
+  - `setup.bat` (Windows)
+- Auto-refresh knowledge base after pulling knowledge base updates
+
+### Changed
+- Version bumped to 1.1.0
+- Updated server description to include "Git integration"
+- Now tracks 9 tools total (was 6)
+
+### Documentation
+- Added Git workflow documentation
+- Setup instructions for cloning both repositories
+- Usage guide for Git tools
+
 ## [1.0.1] - 2025-11-25
 
 ### Fixed
