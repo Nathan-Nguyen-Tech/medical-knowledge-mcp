@@ -202,12 +202,12 @@ begin
   if FileExists(ConfigPath) then
     FileCopy(ConfigPath, ConfigPath + '.backup', False);
 
-  // Prepare paths with escaped backslashes for JSON
+  // Prepare paths - convert backslash to double backslash for JSON
   MCPPath := InstallDir + '\medical-knowledge-mcp\build\index.js';
-  MCPPath := StringChange(MCPPath, '\', '\\');
+  MCPPath := StringChange(MCPPath, #92, #92 + #92);
 
   KBPath := InstallDir + '\MD-Knowledge-Base';
-  KBPath := StringChange(KBPath, '\', '\\');
+  KBPath := StringChange(KBPath, #92, #92 + #92);
 
   // Create config content
   ConfigContent := '{' + #13#10;
