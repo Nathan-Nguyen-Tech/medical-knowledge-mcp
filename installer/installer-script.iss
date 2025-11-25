@@ -137,6 +137,21 @@ begin
   end;
 end;
 
+// Helper function to escape backslashes for JSON
+function EscapeBackslashes(const Path: String): String;
+var
+  i: Integer;
+begin
+  Result := '';
+  for i := 1 to Length(Path) do
+  begin
+    if Path[i] = '\' then
+      Result := Result + '\\'
+    else
+      Result := Result + Path[i];
+  end;
+end;
+
 // Clone repositories and setup
 function CloneAndSetup: Boolean;
 var
@@ -202,12 +217,9 @@ begin
   if FileExists(ConfigPath) then
     FileCopy(ConfigPath, ConfigPath + '.backup', False);
 
-  // Prepare paths - convert backslash to double backslash for JSON
-  MCPPath := InstallDir + '\medical-knowledge-mcp\build\index.js';
-  MCPPath := StringChange(MCPPath, #92, #92 + #92);
-
-  KBPath := InstallDir + '\MD-Knowledge-Base';
-  KBPath := StringChange(KBPath, #92, #92 + #92);
+  // Prepare paths - escape backslashes for JSON
+  MCPPath := EscapeBackslashes(InstallDir + '\medical-knowledge-mcp\build\index.js');
+  KBPath := EscapeBackslashes(InstallDir + '\MD-Knowledge-Base');
 
   // Create config content
   ConfigContent := '{' + #13#10;
