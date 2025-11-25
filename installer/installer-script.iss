@@ -158,9 +158,11 @@ var
   ResultCode: Integer;
   InstallDir: String;
   ConfigPath: String;
+  ConfigDir: String;
   ConfigContent: AnsiString;
   MCPPath: String;
   KBPath: String;
+  ErrorMsg: String;
 begin
   Result := False;
   InstallDir := ExpandConstant('{userappdata}\MD Knowledge Base');
@@ -170,52 +172,163 @@ begin
 
   // Create installation directory
   if not DirExists(InstallDir) then
-    CreateDir(InstallDir);
+  begin
+    try
+      CreateDir(InstallDir);
+    except
+      MsgBox('ERROR: Failed to create installation directory:' + #13#10 + InstallDir + #13#10#13#10 +
+             'Please check folder permissions.', mbError, MB_OK);
+      Exit;
+    end;
+  end;
 
   // Clone Knowledge Base
   if not DirExists(InstallDir + '\MD-Knowledge-Base') then
   begin
-    ProgressPage.SetText('Cloning Knowledge Base repository...', 'This may take a few minutes');
+    ProgressPage.SetText('Cloning Knowledge Base repository...', 'This may take a few minutes. Please wait...');
     ProgressPage.SetProgress(20, 100);
 
-    if not Exec('git', 'clone https://github.com/Nathan-Nguyen-Tech/MD-Knowledge-Base.git "' + InstallDir + '\MD-Knowledge-Base"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+    if not Exec('git', 'clone https://github.com/Nathan-Nguyen-Tech/MD-Knowledge-Base.git "' + InstallDir + '\MD-Knowledge-Base"', '', SW_SHOW, ewWaitUntilTerminated, ResultCode) then
+    begin
+      MsgBox('ERROR: Failed to execute git clone for Knowledge Base.' + #13#10#13#10 +
+             'Please check that Git is installed and in PATH.', mbError, MB_OK);
       Exit;
+    end;
+
+    if ResultCode <> 0 then
+    begin
+      MsgBox('ERROR: Git clone failed for Knowledge Base.' + #13#10 +
+             'Exit code: ' + IntToStr(ResultCode) + #13#10#13#10 +
+             'Possible causes:' + #13#10 +
+             '- No internet connection' + #13#10 +
+             '- GitHub is not accessible' + #13#10 +
+             '- Repository URL is incorrect' + #13#10 +
+             '- Firewall blocking git', mbError, MB_OK);
+      Exit;
+    end;
   end;
 
   // Clone MCP Server
   if not DirExists(InstallDir + '\medical-knowledge-mcp') then
   begin
-    ProgressPage.SetText('Cloning MCP Server repository...', 'This may take a few minutes');
+    ProgressPage.SetText('Cloning MCP Server repository...', 'This may take a few minutes. Please wait...');
     ProgressPage.SetProgress(40, 100);
 
-    if not Exec('git', 'clone https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp.git "' + InstallDir + '\medical-knowledge-mcp"', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+    if not Exec('git', 'clone https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp.git "' + InstallDir + '\medical-knowledge-mcp"', '', SW_SHOW, ewWaitUntilTerminated, ResultCode) then
+    begin
+      MsgBox('ERROR: Failed to execute git clone for MCP Server.' + #13#10#13#10 +
+             'Please check that Git is installed and in PATH.', mbError, MB_OK);
       Exit;
+    end;
+
+    if ResultCode <> 0 then
+    begin
+      MsgBox('ERROR: Git clone failed for MCP Server.' + #13#10 +
+             'Exit code: ' + IntToStr(ResultCode) + #13#10#13#10 +
+             'Possible causes:' + #13#10 +
+             '- No internet connection' + #13#10 +
+             '- GitHub is not accessible' + #13#10 +
+             '- Repository URL is incorrect' + #13#10 +
+             '- Firewall blocking git', mbError, MB_OK);
+      Exit;
+    end;
+  end;
+
+  // Verify MCP directory exists
+  if not DirExists(InstallDir + '\medical-knowledge-mcp') then
+  begin
+    MsgBox('ERROR: MCP Server directory not found after clone.' + #13#10 +
+           'Expected at: ' + InstallDir + '\medical-knowledge-mcp', mbError, MB_OK);
+    Exit;
   end;
 
   // Install dependencies
-  ProgressPage.SetText('Installing dependencies...', 'Running npm install');
+  ProgressPage.SetText('Installing dependencies...', 'Running npm install. This may take several minutes...');
   ProgressPage.SetProgress(60, 100);
 
   SetCurrentDir(InstallDir + '\medical-knowledge-mcp');
-  if not Exec('cmd.exe', '/c npm install', InstallDir + '\medical-knowledge-mcp', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+
+  if not Exec('cmd.exe', '/c npm install', InstallDir + '\medical-knowledge-mcp', SW_SHOW, ewWaitUntilTerminated, ResultCode) then
+  begin
+    MsgBox('ERROR: Failed to execute npm install.' + #13#10#13#10 +
+           'Please check that Node.js and npm are installed and in PATH.' + #13#10 +
+           'Try running: npm --version', mbError, MB_OK);
     Exit;
+  end;
+
+  if ResultCode <> 0 then
+  begin
+    MsgBox('ERROR: npm install failed.' + #13#10 +
+           'Exit code: ' + IntToStr(ResultCode) + #13#10#13#10 +
+           'Possible causes:' + #13#10 +
+           '- No internet connection' + #13#10 +
+           '- npm registry not accessible' + #13#10 +
+           '- package.json errors' + #13#10 +
+           '- Disk space issues', mbError, MB_OK);
+    Exit;
+  end;
 
   // Build
-  ProgressPage.SetText('Building MCP Server...', 'Running npm run build');
+  ProgressPage.SetText('Building MCP Server...', 'Running npm run build. Please wait...');
   ProgressPage.SetProgress(80, 100);
 
-  if not Exec('cmd.exe', '/c npm run build', InstallDir + '\medical-knowledge-mcp', SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
+  if not Exec('cmd.exe', '/c npm run build', InstallDir + '\medical-knowledge-mcp', SW_SHOW, ewWaitUntilTerminated, ResultCode) then
+  begin
+    MsgBox('ERROR: Failed to execute npm run build.' + #13#10#13#10 +
+           'Please check the console output above for details.', mbError, MB_OK);
     Exit;
+  end;
+
+  if ResultCode <> 0 then
+  begin
+    MsgBox('ERROR: npm run build failed.' + #13#10 +
+           'Exit code: ' + IntToStr(ResultCode) + #13#10#13#10 +
+           'Possible causes:' + #13#10 +
+           '- TypeScript compilation errors' + #13#10 +
+           '- Missing dependencies' + #13#10 +
+           '- Build script errors' + #13#10#13#10 +
+           'Check the console output above for details.', mbError, MB_OK);
+    Exit;
+  end;
+
+  // Verify build output exists
+  if not FileExists(InstallDir + '\medical-knowledge-mcp\build\index.js') then
+  begin
+    MsgBox('ERROR: Build output not found.' + #13#10 +
+           'Expected file: ' + InstallDir + '\medical-knowledge-mcp\build\index.js' + #13#10#13#10 +
+           'The build may have failed silently.', mbError, MB_OK);
+    Exit;
+  end;
 
   // Create Claude Desktop config
   ProgressPage.SetText('Configuring Claude Desktop...', 'Creating config file');
   ProgressPage.SetProgress(90, 100);
 
-  ConfigPath := ExpandConstant('{userappdata}\Claude\claude_desktop_config.json');
+  ConfigDir := ExpandConstant('{userappdata}\Claude');
+  ConfigPath := ConfigDir + '\claude_desktop_config.json';
+
+  // Create Claude config directory if it doesn't exist
+  if not DirExists(ConfigDir) then
+  begin
+    try
+      CreateDir(ConfigDir);
+    except
+      MsgBox('ERROR: Failed to create Claude config directory:' + #13#10 + ConfigDir + #13#10#13#10 +
+             'Please check folder permissions or create it manually.', mbError, MB_OK);
+      Exit;
+    end;
+  end;
 
   // Backup existing config
   if FileExists(ConfigPath) then
-    FileCopy(ConfigPath, ConfigPath + '.backup', False);
+  begin
+    try
+      FileCopy(ConfigPath, ConfigPath + '.backup', False);
+    except
+      MsgBox('WARNING: Failed to backup existing config file.' + #13#10 +
+             'Continuing with installation...', mbInformation, MB_OK);
+    end;
+  end;
 
   // Prepare paths - escape backslashes for JSON
   MCPPath := EscapeBackslashes(InstallDir + '\medical-knowledge-mcp\build\index.js');
@@ -235,7 +348,22 @@ begin
   ConfigContent := ConfigContent + '}';
 
   // Save config
-  SaveStringToFile(ConfigPath, ConfigContent, False);
+  try
+    SaveStringToFile(ConfigPath, ConfigContent, False);
+  except
+    MsgBox('ERROR: Failed to save Claude config file.' + #13#10 +
+           'Path: ' + ConfigPath + #13#10#13#10 +
+           'Please check file permissions.', mbError, MB_OK);
+    Exit;
+  end;
+
+  // Verify config file was created
+  if not FileExists(ConfigPath) then
+  begin
+    MsgBox('ERROR: Config file was not created.' + #13#10 +
+           'Expected at: ' + ConfigPath, mbError, MB_OK);
+    Exit;
+  end;
 
   ProgressPage.SetProgress(100, 100);
   Result := True;
