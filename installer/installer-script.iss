@@ -38,11 +38,6 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-; Helper scripts
-Source: "install-helper.bat"; DestDir: "{tmp}"; Flags: dontcopy
-Source: "download-deps.ps1"; DestDir: "{tmp}"; Flags: dontcopy
-Source: "check-deps.bat"; DestDir: "{tmp}"; Flags: dontcopy
-
 ; Documentation
 Source: "..\HUONG-DAN-CAI-DAT.md"; DestDir: "{app}\docs"; Flags: ignoreversion
 Source: "..\QUICK-START.md"; DestDir: "{app}\docs"; Flags: ignoreversion
