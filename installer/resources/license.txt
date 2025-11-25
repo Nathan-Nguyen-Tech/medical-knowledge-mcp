@@ -1,0 +1,64 @@
+MIT License
+
+Copyright (c) 2025 Medical Knowledge Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+MEDICAL KNOWLEDGE MCP SERVER - END USER LICENSE AGREEMENT
+
+By installing and using this software, you agree to the following:
+
+1. This software is provided for medical knowledge management purposes.
+
+2. The Medical Knowledge Base contains medical information that should be
+   used as reference only and does not constitute medical advice.
+
+3. Always consult qualified healthcare professionals for medical decisions.
+
+4. The software connects Claude Desktop to a local medical knowledge base
+   using the Model Context Protocol (MCP).
+
+5. No patient data or personal health information is collected or transmitted
+   by this software.
+
+6. The software requires Node.js and Git to function properly. These will be
+   installed automatically if not present.
+
+7. The installer will:
+   - Download and install Node.js (if needed)
+   - Download and install Git (if needed)
+   - Clone repositories from GitHub
+   - Install npm packages
+   - Configure Claude Desktop
+
+8. Internet connection is required for installation.
+
+9. The software is installed in your user folder and does not require
+   administrator privileges.
+
+10. You can uninstall the software at any time using the Windows uninstaller.
+
+For support, documentation, and updates, visit:
+https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp
+
+---
+
+Thank you for using Medical Knowledge MCP Server!

@@ -10,7 +10,9 @@ Server này cho phép Claude Desktop kết nối với knowledge base y tế c�
 
 ✅ **Auto-loading Knowledge Map** - Claude tự động "biết" nội dung toàn bộ knowledge base
 ✅ **Real-time File Watching** - Tự động phát hiện files mới trong 2 giây
-✅ **6 Smart Tools** - File access, search, health scoring, SMART cards, care plans, refresh
+✅ **9 Smart Tools** - File access, search, health scoring, SMART cards, care plans, Git sync
+✅ **Git Integration** - Pull updates trực tiếp từ Claude Desktop
+✅ **Auto-install Git** - Setup script tự động cài Git cho người dùng
 ✅ **3 Reusable Prompts** - Templates cho workflows phổ biến
 ✅ **Zero Maintenance** - Không cần manual refresh khi thêm files mới
 
@@ -35,13 +37,53 @@ MD-Knowledge-Base/
 
 ## Cài đặt
 
-### Yêu cầu
+### 🚀 Cài đặt tự động (Khuyến nghị cho người dùng cuối)
 
+Chúng tôi cung cấp scripts tự động để cài đặt toàn bộ hệ thống một cách dễ dàng:
+
+#### Windows
+
+**Option 1: Auto-install Git (Khuyến nghị)**
+```bash
+# Tải setup.bat từ repository
+# Double-click để chạy hoặc:
+setup.bat
+```
+
+Script sẽ tự động:
+- ✅ Kiểm tra Git, tự động tải portable Git nếu chưa cài (~50MB, chỉ lần đầu)
+- ✅ Clone cả 2 repositories (Knowledge Base + MCP Server)
+- ✅ Cài đặt dependencies với npm install
+- ✅ Build MCP server
+- ✅ Tạo file config cho Claude Desktop
+
+**Option 2: Simple setup (cho người đã có Git)**
+```bash
+setup-simple.bat
+```
+
+Nhanh hơn, không tải Git, dành cho người đã cài Git sẵn.
+
+#### macOS/Linux
+
+```bash
+# Tải setup.sh từ repository
+chmod +x setup.sh
+./setup.sh
+```
+
+Script sẽ tự động clone, install, và build toàn bộ.
+
+### ⚙️ Cài đặt thủ công (cho developers)
+
+#### Yêu cầu
+
+- Git ([Download](https://git-scm.com/))
 - Node.js 20+ ([Download](https://nodejs.org/))
 - Claude Desktop ([Download](https://claude.ai/download))
 - Windows/macOS/Linux
 
-### Bước 1: Cài đặt Dependencies
+#### Bước 1: Cài đặt Dependencies
 
 Mở terminal trong thư mục `medical-knowledge-mcp`:
 
@@ -299,6 +341,66 @@ Tools sẽ được Claude tự động gọi, nhưng bạn cũng có thể yêu
 - File watcher bị tắt
 - Cần force refresh ngay lập tức
 - Debugging
+
+### 7. `check_git_status`
+
+**Mục đích:** Kiểm tra Git status của repositories
+
+**Parameters:**
+- `repo` (enum, optional): "knowledge-base" | "mcp-server" | "both" (default: "both")
+
+**Output:**
+- Branch hiện tại
+- Uncommitted changes
+- Commits behind/ahead remote
+- Last commit info
+
+**Ví dụ:**
+```
+"Check git status"
+"Kiểm tra xem có updates mới không?"
+```
+
+### 8. `pull_git_updates`
+
+**Mục đích:** Pull latest changes từ Git remote
+
+**Parameters:**
+- `repo` (enum, optional): "knowledge-base" | "mcp-server" | "both" (default: "both")
+- `autoRefresh` (boolean, optional): Tự động refresh knowledge base (default: true)
+
+**Output:**
+- Pull results
+- Changed files
+- New commits
+- Auto-refresh status (cho knowledge base)
+
+**Ví dụ:**
+```
+"Pull latest updates"
+"Cập nhật knowledge base mới nhất"
+```
+
+⚠️ **Lưu ý:** Dùng fast-forward only, không tự động merge. Nếu có conflicts sẽ báo lỗi.
+
+### 9. `sync_repositories`
+
+**Mục đích:** One-click sync tất cả repositories
+
+**Parameters:**
+- `checkOnly` (boolean, optional): Chỉ check không pull (default: false)
+
+**Output:**
+- Comprehensive sync report
+- Status cả 2 repos
+- Changes summary
+- Recommendations
+
+**Ví dụ:**
+```
+"Sync repositories"
+"Sync repositories in check-only mode"
+```
 
 ---
 

@@ -2,6 +2,49 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2025-11-25 (dev-an branch)
+
+### Added
+- **Windows Installer**: Professional one-click installer using Inno Setup
+  - Automatically installs Node.js if not present
+  - Automatically installs Git if not present
+  - Clones both repositories automatically
+  - Runs npm install and build automatically
+  - Configures Claude Desktop automatically
+  - Creates desktop and start menu shortcuts
+  - Includes uninstaller
+  - No administrator privileges required
+- **Build system**: PowerShell script for easy installer building
+- **Documentation**: Comprehensive BUILD-INSTALLER.md guide
+
+### Changed
+- Simplified installation process to single executable
+- Improved user experience for non-technical users
+- All installation steps now automated
+
+## [1.1.1] - 2025-11-25
+
+### Added
+- **Auto-Git Installation**: setup.bat now automatically downloads and installs portable Git if not found
+  - Downloads PortableGit (~50MB) on first run
+  - Reuses existing portable Git installation if available
+  - No manual Git installation required for end users
+- **setup-simple.bat**: Lightweight setup script for users who already have Git installed
+- **setup-test.bat**: Diagnostic tool to check environment (Git, Node.js, PowerShell)
+- **fix-powershell.bat**: One-click fix for PowerShell execution policy issues
+- **SETUP-GUIDE.md**: Comprehensive troubleshooting guide with 3 installation methods
+
+### Changed
+- Enhanced setup.bat with automatic Git detection and installation
+- Improved download method: Uses bitsadmin (no PowerShell policy issues) with PowerShell fallback
+- Better error handling and user-friendly error messages
+- Improved user experience for non-technical users
+
+### Fixed
+- Resolved "git is not recognized" error for users without Git installed
+- Resolved PowerShell execution policy blocking Git download
+- Fixed script closing immediately without showing errors
+
 ## [1.1.0] - 2025-11-25
 
 ### Added

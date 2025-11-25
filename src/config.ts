@@ -37,7 +37,7 @@ export const config = {
 
   server: {
     name: 'medical-knowledge-mcp-server',
-    version: '1.1.0',
+    version: '1.1.1',
     description: 'MCP server for Medical Knowledge Base with real-time file watching and Git integration'
   },
 

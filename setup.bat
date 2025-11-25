@@ -1,6 +1,7 @@
 @echo off
 REM Medical Knowledge MCP Server Setup Script for Windows
 REM This script helps users clone and setup both repositories
+REM Auto-installs portable Git if needed
 
 setlocal enabledelayedexpansion
 
@@ -12,6 +13,87 @@ echo.
 REM Configuration - UPDATE THESE WITH YOUR ACTUAL REPO URLS
 set KB_REPO_URL=https://github.com/Nathan-Nguyen-Tech/MD-Knowledge-Base.git
 set MCP_REPO_URL=https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp.git
+
+REM Portable Git configuration
+set PORTABLE_GIT_URL=https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/PortableGit-2.47.1-64-bit.7z.exe
+set PORTABLE_GIT_DIR=%TEMP%\PortableGit
+
+REM Check if Git is installed
+echo Checking for Git...
+where git >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+  echo Git not found. Installing portable Git...
+  echo.
+
+  REM Check if portable Git already exists
+  if exist "%PORTABLE_GIT_DIR%\bin\git.exe" (
+    echo Found existing portable Git installation
+    set "PATH=%PORTABLE_GIT_DIR%\bin;%PATH%"
+  ) else (
+    echo Downloading portable Git (~50MB, one-time download)...
+    echo This may take a few minutes...
+    echo.
+
+    REM Create temp directory if needed
+    if not exist "%PORTABLE_GIT_DIR%" mkdir "%PORTABLE_GIT_DIR%"
+
+    REM Download using bitsadmin (built-in Windows tool, no PowerShell needed)
+    echo Downloading from GitHub...
+    bitsadmin /transfer "GitDownload" /priority high "%PORTABLE_GIT_URL%" "%TEMP%\PortableGit.exe"
+
+    REM If bitsadmin fails, try PowerShell as fallback
+    if %ERRORLEVEL% NEQ 0 (
+      echo Bitsadmin failed, trying PowerShell...
+      powershell -NoProfile -ExecutionPolicy Bypass -Command "& {[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; $ProgressPreference = 'SilentlyContinue'; try { Invoke-WebRequest -Uri '%PORTABLE_GIT_URL%' -OutFile '%TEMP%\PortableGit.exe' -UseBasicParsing } catch { exit 1 }}"
+    )
+
+    if %ERRORLEVEL% NEQ 0 (
+      echo.
+      echo ERROR: Failed to download Git
+      echo.
+      echo Please try one of these options:
+      echo 1. Install Git manually from: https://git-scm.com/download/win
+      echo 2. Check your internet connection
+      echo 3. Use setup-simple.bat if you already have Git
+      echo.
+      pause
+      exit /b 1
+    )
+
+    echo Download complete. Extracting...
+
+    REM Self-extracting archive
+    "%TEMP%\PortableGit.exe" -o"%PORTABLE_GIT_DIR%" -y
+
+    if %ERRORLEVEL% NEQ 0 (
+      echo.
+      echo ERROR: Failed to extract Git
+      echo The downloaded file may be corrupted.
+      echo.
+      echo Please try:
+      echo 1. Delete %TEMP%\PortableGit.exe and run again
+      echo 2. Use setup-simple.bat after installing Git manually
+      echo.
+      pause
+      exit /b 1
+    )
+
+    REM Cleanup
+    if exist "%TEMP%\PortableGit.exe" del "%TEMP%\PortableGit.exe"
+    echo Extraction complete
+  )
+
+  REM Add portable Git to PATH for this session
+  set "PATH=%PORTABLE_GIT_DIR%\bin;%PATH%"
+  echo Portable Git configured successfully
+  echo.
+) else (
+  echo Git found:
+  git --version
+  echo.
+)
+
+echo.
 
 REM Get install directory
 if "%~1"=="" (
