@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "medical-knowledge": {
+      "command": "node",
+      "args": [
+        "d:\\Compass_Coding\\MD Knowledge Base\\medical-knowledge-mcp\\build\\index.js"
+      ],
+      "env": {
+        "KNOWLEDGE_BASE_PATH": "d:\\Compass_Coding\\MD Knowledge Base\\MD-Knowledge-Base"
+      }
+    }
+  }
+}

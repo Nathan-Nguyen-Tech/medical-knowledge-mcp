@@ -1,0 +1,37 @@
+{
+  "name": "medical-knowledge-mcp-server",
+  "version": "1.0.1",
+  "description": "MCP server for medical knowledge base with real-time file watching",
+  "type": "module",
+  "bin": {
+    "medical-knowledge-mcp": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node build/index.js",
+    "inspector": "npx @modelcontextprotocol/inspector build/index.js",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "chokidar": "^4.0.3",
+    "zod": "^3.25.0",
+    "zod-to-json-schema": "^3.25.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^0.1.0",
+    "@types/node": "^20.17.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "keywords": [
+    "mcp",
+    "medical",
+    "knowledge-base",
+    "health-scoring",
+    "smart-cards"
+  ],
+  "author": "",
+  "license": "MIT"
+}
