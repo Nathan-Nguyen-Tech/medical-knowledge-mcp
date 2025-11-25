@@ -23,7 +23,7 @@ LicenseFile=resources\license.txt
 ; OutputDir where the installer will be created
 OutputDir=..\output
 OutputBaseFilename=MedicalKnowledgeMCP-Setup-{#MyAppVersion}
-SetupIconFile=resources\icon.ico
+; SetupIconFile=resources\icon.ico
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern
@@ -33,7 +33,6 @@ UsedUserAreasWarning=no
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
-Name: "vietnamese"; MessagesFile: "compiler:Languages\Vietnamese.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
