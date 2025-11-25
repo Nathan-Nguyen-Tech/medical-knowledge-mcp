@@ -163,11 +163,38 @@ Verify file tồn tại.
 
 ### Build thành công nhưng installer fail
 
-**Kiểm tra:**
-1. Test internet connection
-2. Test download Node.js manually
-3. Test download Git manually
-4. Check Windows Firewall/Antivirus
+**Tin tốt:** Installer v1.2.0 có detailed error messages!
+
+**Khi installer chạy, nó sẽ hiển thị:**
+- Console windows cho git clone, npm install, npm build
+- Error messages cụ thể với exit codes
+- Possible causes cho mỗi lỗi
+
+**Các lỗi phổ biến:**
+
+**1. Git clone fails:**
+- Check internet connection
+- Test: `git clone https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp.git`
+- Check firewall blocking git
+- Check GitHub access
+
+**2. npm install fails:**
+- Test: `npm --version` (check npm is in PATH)
+- Test: `npm install` trong project directory
+- Check internet connection
+- Check npm registry: `npm config get registry`
+
+**3. npm run build fails:**
+- Check npm install đã thành công chưa
+- Test: `npm run build` manually
+- Check for TypeScript errors
+- Check console output in installer
+
+**4. "Failed to setup MCP Server":**
+- Xem console output (installer hiện windows)
+- Check error message boxes với detailed info
+- Verify all paths exist
+- Check disk space
 
 ---
 
