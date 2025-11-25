@@ -200,14 +200,14 @@ begin
   if FileExists(ConfigPath) then
     FileCopy(ConfigPath, ConfigPath + '.backup', False);
 
-  // Create config content
+  // Create config content (using forward slashes for JSON paths)
   ConfigContent := '{' + #13#10 +
     '  "mcpServers": {' + #13#10 +
     '    "medical-knowledge": {' + #13#10 +
     '      "command": "node",' + #13#10 +
-    '      "args": ["' + StringChangeEx(InstallDir + '\medical-knowledge-mcp\build\index.js', '\', '\\', [rfReplaceAll]) + '"],' + #13#10 +
+    '      "args": ["' + StringChange(InstallDir + '\medical-knowledge-mcp\build\index.js', '\', '/') + '"],' + #13#10 +
     '      "env": {' + #13#10 +
-    '        "KNOWLEDGE_BASE_PATH": "' + StringChangeEx(InstallDir + '\MD-Knowledge-Base', '\', '\\', [rfReplaceAll]) + '"' + #13#10 +
+    '        "KNOWLEDGE_BASE_PATH": "' + StringChange(InstallDir + '\MD-Knowledge-Base', '\', '/') + '"' + #13#10 +
     '      }' + #13#10 +
     '    }' + #13#10 +
     '  }' + #13#10 +
