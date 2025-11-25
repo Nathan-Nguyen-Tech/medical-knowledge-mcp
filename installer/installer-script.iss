@@ -144,6 +144,8 @@ var
   InstallDir: String;
   ConfigPath: String;
   ConfigContent: AnsiString;
+  MCPPath: String;
+  KBPath: String;
 begin
   Result := False;
   InstallDir := ExpandConstant('{userappdata}\MD Knowledge Base');
@@ -200,18 +202,25 @@ begin
   if FileExists(ConfigPath) then
     FileCopy(ConfigPath, ConfigPath + '.backup', False);
 
-  // Create config content (using forward slashes for JSON paths)
-  ConfigContent := '{' + #13#10 +
-    '  "mcpServers": {' + #13#10 +
-    '    "medical-knowledge": {' + #13#10 +
-    '      "command": "node",' + #13#10 +
-    '      "args": ["' + StringChange(InstallDir + '\medical-knowledge-mcp\build\index.js', '\', '/') + '"],' + #13#10 +
-    '      "env": {' + #13#10 +
-    '        "KNOWLEDGE_BASE_PATH": "' + StringChange(InstallDir + '\MD-Knowledge-Base', '\', '/') + '"' + #13#10 +
-    '      }' + #13#10 +
-    '    }' + #13#10 +
-    '  }' + #13#10 +
-    '}';
+  // Prepare paths with escaped backslashes for JSON
+  MCPPath := InstallDir + '\medical-knowledge-mcp\build\index.js';
+  MCPPath := StringChange(MCPPath, '\', '\\');
+
+  KBPath := InstallDir + '\MD-Knowledge-Base';
+  KBPath := StringChange(KBPath, '\', '\\');
+
+  // Create config content
+  ConfigContent := '{' + #13#10;
+  ConfigContent := ConfigContent + '  "mcpServers": {' + #13#10;
+  ConfigContent := ConfigContent + '    "medical-knowledge": {' + #13#10;
+  ConfigContent := ConfigContent + '      "command": "node",' + #13#10;
+  ConfigContent := ConfigContent + '      "args": ["' + MCPPath + '"],' + #13#10;
+  ConfigContent := ConfigContent + '      "env": {' + #13#10;
+  ConfigContent := ConfigContent + '        "KNOWLEDGE_BASE_PATH": "' + KBPath + '"' + #13#10;
+  ConfigContent := ConfigContent + '      }' + #13#10;
+  ConfigContent := ConfigContent + '    }' + #13#10;
+  ConfigContent := ConfigContent + '  }' + #13#10;
+  ConfigContent := ConfigContent + '}';
 
   // Save config
   SaveStringToFile(ConfigPath, ConfigContent, False);
