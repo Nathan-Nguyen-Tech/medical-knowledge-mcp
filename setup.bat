@@ -10,8 +10,8 @@ echo ==================================================
 echo.
 
 REM Configuration - UPDATE THESE WITH YOUR ACTUAL REPO URLS
-set KB_REPO_URL=https://github.com/YOUR_ORG/MD-Knowledge-Base.git
-set MCP_REPO_URL=https://github.com/YOUR_ORG/medical-knowledge-mcp.git
+set KB_REPO_URL=https://github.com/Nathan-Nguyen-Tech/MD-Knowledge-Base.git
+set MCP_REPO_URL=https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp.git
 
 REM Get install directory
 if "%~1"=="" (

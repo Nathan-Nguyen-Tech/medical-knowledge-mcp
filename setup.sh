@@ -11,8 +11,8 @@ echo "=================================================="
 echo ""
 
 # Configuration - UPDATE THESE WITH YOUR ACTUAL REPO URLS
-KB_REPO_URL="https://github.com/YOUR_ORG/MD-Knowledge-Base.git"
-MCP_REPO_URL="https://github.com/YOUR_ORG/medical-knowledge-mcp.git"
+KB_REPO_URL="https://github.com/Nathan-Nguyen-Tech/MD-Knowledge-Base.git"
+MCP_REPO_URL="https://github.com/Nathan-Nguyen-Tech/medical-knowledge-mcp.git"
 
 # Get install directory
 if [ -z "$1" ]; then
